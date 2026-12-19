@@ -1,0 +1,6 @@
+{
+  "name": "LexiTrie — Intelligent Autocomplete & Query Suggestion Lab",
+  "description": "Interactive autocomplete and query suggestion workbench implementing and comparing Linear Search, Trie, Binary Search, and Hash Map Prefix Indexing.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
