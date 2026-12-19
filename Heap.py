@@ -5,12 +5,6 @@ import gc
 from preprocessing import load_vocabulary
 
 
-
-import time
-import tracemalloc
-import gc
-
-
 class Heap:
 
     def __init__(self, capacity=5):
@@ -146,27 +140,25 @@ class Heap:
 
         return result, metrics
 
-
-
-'''
 #Usage
+words_df = load_vocabulary("data/vocabulary.csv")
 
-    my_heap = Heap(capacity=5)
+words_dict = dict(
+    zip(words_df["word"], words_df["count"])
+)
 
-    k = my_heap.top_words(full_vocab, "comp")
-    print(k)
+my_heap = Heap(capacity=5)
 
-    result, metrics = my_heap.measure_time_and_memory(
-        full_vocab, "comp"
-    ) #where (words) variable is the dictionary of words with their frequencies
+result, metrics = my_heap.measure_time_and_memory(
+    words_dict, "i"
+)
 
-    print("Top 5 Words:")
+print("Top 5 Matching Words:")
 
-    for word, frequency in result:
-        print(f"{word}: {frequency}")
+for word, count in result:
+    print(f"{word}: {count}")
 
-    print("\nPerformance Report:")
+print("\nPerformance Report:")
 
-    for metric, value in metrics.items():
-        print(f"{metric}: {value:.4f}")
-'''
+for metric, value in metrics.items():
+    print(f"{metric}: {value:.4f}")
